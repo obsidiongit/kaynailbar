@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Kay Nails Bar</title>
+    <meta name="description"
+        content="Learn about our story, our values, and why we are the best choice for your needs.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* About Page Specific Styles */
+        .page-hero {
+            background: var(--charcoal);
+            color: var(--white);
+            padding: var(--space-4xl) 0;
+            text-align: center;
+        }
+
+        .about-section {
+            padding: var(--space-4xl) 0;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-3xl);
+            align-items: center;
+        }
+
+        @media (min-width: 900px) {
+            .story-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .story-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-lg);
+            color: var(--charcoal);
+        }
+
+        .story-content p {
+            margin-bottom: var(--space-md);
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .story-image {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .story-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .stats-bar {
+            background: var(--primary);
+            color: var(--white);
+            padding: var(--space-3xl) 0;
+            margin: var(--space-4xl) 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-xl);
+            text-align: center;
+        }
+
+        .stat-item-large .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            display: block;
+            margin-bottom: var(--space-xs);
+            color: var(--white);
+        }
+
+        .stat-item-large .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .values-section {
+            padding-bottom: var(--space-4xl);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-2xl);
+        }
+
+        .value-card {
+            background: var(--off-white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--primary);
+            transition: var(--transition-base);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .value-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--white);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-md);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .value-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-sm);
+            color: var(--charcoal);
+        }
+
+        .team-cta {
+            background: var(--gray-100);
+            text-align: center;
+            padding: var(--space-4xl) 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <span class="top-bar-text"><strong>Kay Nails Bar</strong> | 10195 Bay Pines Blvd unit 105, St. Petersburg,
+                FL</span>
+            <a href="mailto:info@kaynailsbar.com" class="top-bar-email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                info@kaynailsbar.com
+            </a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" aria-label="Kay Nails Bar">
+                <img src="assets/beauty600x600-19.png" alt="Kay Nails Bar Logo" class="nav-logo-img">
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" tabindex="0">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+                <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="tel:(727)201-9627" class="nav-phone">
+                    <div class="phone-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                        </svg>
+                    </div>
+                    <span>(727) 201-9627</span>
+                </a>
+                <a href="#book-form" class="btn btn-nav-cta">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <header class="page-hero"
+        style="background: url('assets/nailsimg-3.jpg') center/cover no-repeat; filter: brightness(0.85); box-shadow: inset 0 0 0 2000px rgba(44, 44, 44, 0.7);">
+        <div class="container">
+            <h1 class="hero-title">About Us</h1>
+            <p class="hero-desc">Your Health and Beauty Are Our Top Priorities.</p>
+        </div>
+    </header>
+
+    <!-- Our Story Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-content">
+                    <span class="section-label">Our Story</span>
+                    <h2>More Than Just A Service</h2>
+                    <p>Kay Nails Bar is a well-known nail salon in St Petersburg, FL 33708, offering exquisite
+                        manicures, pedicures, and a calming experience on Bay Pines.</p>
+                    <p>Whether it’s a birthday celebration, a bridal shower, or just a fun day out with friends, we'll
+                        make it a memorable experience. We cater to events and groups, providing exceptional service
+                        tailored to your personal values.</p>
+                    <p>We pride ourselves on our ethical approach, offering a selection of high-quality vegan and
+                        cruelty-free products to ensure your beauty journey aligns with what matters to you.</p>
+                </div>
+                <div class="story-image">
+                    <img src="assets/beauty600x600-15.png" alt="Kay Nails Bar Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar" style="background: var(--primary-dark);">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item-large">
+                    <span class="stat-number">10k+</span>
+                    <span class="stat-label">Happy Clients</span>
+                </div>
+                <div class="stat-item-large">
+                    <span class="stat-number">5.0</span>
+                    <span class="stat-label">Average Rating</span>
+                </div>
+                <div class="stat-item-large">
+                    <span class="stat-number">7</span>
+                    <span class="stat-label">Premium Services</span>
+                </div>
+                <div class="stat-item-large">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Cruelty-Free Options</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Why Choose Us</span>
+                <h2 class="section-title">Our Core Values</h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <path d="M9 12l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3>Strict Hygiene</h3>
+                    <p>We strictly follow sanitation protocols, including sterilizing tools after each use and using
+                        disposable items.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                    </div>
+                    <h3>Top Quality Products</h3>
+                    <p>We use premium, high-quality, vegan, and cruelty-free products for beautiful, long-lasting
+                        results.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Exceptional Artistry</h3>
+                    <p>Our talented nail artists love a creative challenge and will bring your customized designs to
+                        life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo" aria-label="Kay Nails Bar">
+                        <img src="assets/beauty600x600-19.png" alt="Kay Nails Bar" class="footer-logo-img">
+                    </a>
+                    <p class="footer-desc">Kay Nails Bar offers a calming experience with exquisite manicures and
+                        pedicures in St. Petersburg, FL.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="reviews.html">Reviews</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html">Spa Pedicures</a></li>
+                        <li><a href="services.html">Acrylic Enhancements</a></li>
+                        <li><a href="services.html">Dip Powder Manicures</a></li>
+                        <li><a href="services.html">Custom Nail Art</a></li>
+                        <li><a href="services.html">Paraffin Wax</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><a href="tel:(727)201-9627">(727) 201-9627</a></p>
+                    <p><a href="mailto:info@kaynailsbar.com">info@kaynailsbar.com</a></p>
+                    <p>10195 Bay Pines Blvd unit 105<br>St. Petersburg, FL 33708</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kay Nails Bar. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
